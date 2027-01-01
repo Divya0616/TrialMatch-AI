@@ -1,0 +1,29 @@
+{
+  "asthma": {
+    "label": "Example A - adult with asthma",
+    "age": 34, "sex": "FEMALE", "condition": "Asthma",
+    "history": ["allergic rhinitis"],
+    "absent_conditions": ["COPD", "cancer", "heart failure", "tuberculosis"],
+    "medications": ["inhaled corticosteroid", "salbutamol"],
+    "absent_medications": ["systemic corticosteroids", "biologics"],
+    "smoking": "NEVER", "pregnant": false, "breastfeeding": false,
+    "measurements": {"bmi": 24.5, "fev1": 72}
+  },
+  "diabetes": {
+    "label": "Example B - type 2 diabetes",
+    "age": 58, "sex": "MALE", "condition": "Type 2 diabetes",
+    "history": ["hypertension", "high cholesterol"],
+    "absent_conditions": ["type 1 diabetes", "cancer", "pancreatitis", "heart failure"],
+    "medications": ["metformin", "atorvastatin", "lisinopril"],
+    "absent_medications": ["insulin"],
+    "smoking": "FORMER", "pregnant": null, "breastfeeding": null,
+    "measurements": {"bmi": 31.2, "hba1c": 8.1, "egfr": 78, "systolic_bp": 138}
+  },
+  "minimal": {
+    "label": "Example C - very little information",
+    "age": 45, "sex": null, "condition": "Asthma",
+    "history": [], "absent_conditions": [], "medications": [], "absent_medications": [],
+    "smoking": null, "pregnant": null, "breastfeeding": null,
+    "measurements": {}
+  }
+}

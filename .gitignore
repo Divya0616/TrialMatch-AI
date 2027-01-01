@@ -1,0 +1,18 @@
+# Secrets and local settings
+.env
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Local data
+instance/
+*.db
+*.db-journal
+
+# Python and tools
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/

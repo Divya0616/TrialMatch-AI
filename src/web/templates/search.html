@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "parts.html" import status_tag, criteria_bar %}
+{% block title %}Search trials - TrialMatch AI{% endblock %}
+{% block content %}
+<h1>Search trials</h1>
+<form class="search" method="get" data-loading="Searching…">
+  <div class="field wide"><label for="condition">Condition</label>
+    <input id="condition" name="condition" type="search" required minlength="2" maxlength="100" value="{{ values.get('condition', '') }}" placeholder="Asthma"></div>
+  <div class="field"><label for="status">Recruitment status</label>
+    <select id="status" name="status"><option value="">Any status</option>
+      {% for s in statuses %}<option value="{{ s }}" {{ "selected" if values.get("status") == s }}>{{ s | words }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="profile_id">Compare with</label>
+    <select id="profile_id" name="profile_id"><option value="">No profile</option>
+      {% for p in profiles %}<option value="{{ p.id }}" {{ "selected" if profile and profile.id == p.id }}>{{ p.label }}</option>{% endfor %}</select></div>
+  <button>Search</button>
+</form>
+{% if error %}<p class="note problem" role="alert">{{ error }}</p>{% endif %}
+{% if notice %}<p class="note" role="status">{{ notice }}</p>{% endif %}
+
+{% if page %}
+<div class="title-row">
+  <h2>{% if pairs %}{{ page.total if page.total is not none else pairs | length }} trials for {{ values.condition }}{% else %}No trials found for {{ values.condition }}{% endif %}</h2>
+</div>
+{% if not pairs %}<p>Check the spelling, try a broader term, or choose any recruitment status.</p>{% endif %}
+{% if pairs and profile %}
+<details class="explain"><summary>How these {{ pairs | length }} results are ordered</summary>
+  <p>Trials without a conflict come first, then trials that are open to participants, then the highest
+  review score. Ordering applies to this page of results, not to the whole registry.</p>
+  <p>The review score (0 to 100) gives up to 60 points for the share of rules that are met
+  and up to 40 for how closely the condition fits, then takes away 20 for each rule that is not met. It is not a probability of
+  being eligible, and recruitment status is not part of it.</p></details>
+{% endif %}
+<ul class="list results">
+  {% for pair in pairs %}{% set t = pair.trial %}{% set e = pair.evaluation %}
+  <li class="result">
+    <div>
+      <p class="meta"><span class="id">{{ t.nct_id }}</span> {{ status_tag(t.status) }}</p>
+      <h3><a href="{{ url_for('pages.compare', nct_id=t.nct_id, profile_id=profile.id) if e else url_for('pages.trial_detail', nct_id=t.nct_id) }}">{{ t.title or "Untitled trial" }}</a></h3>
+      <p class="muted">{{ describe_age(t) }} · Sex: {{ t.sex | words }} · {{ t.study_type | words }}</p>
+    </div>
+    {% if e %}<div class="result-side">
+      {{ criteria_bar(e.summary.met, e.summary.unmet, e.summary.unknown) }}
+      <p class="muted">Review score {{ e.summary.score }} of 100</p></div>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+<p class="actions">
+  {% if values.page_token %}<a class="button quiet" href="{{ url_for('pages.search', condition=values.condition, status=values.status, profile_id=profile.id if profile) }}">Back to first page</a>{% endif %}
+  {% if page.next_page_token %}<a class="button quiet" rel="next" href="{{ url_for('pages.search', condition=values.condition, status=values.status, profile_id=profile.id if profile, page_token=page.next_page_token) }}">Next page</a>{% endif %}
+</p>
+{% elif not profiles %}
+<p class="lead">You can search without a profile. To see how rules compare, <a href="{{ url_for('pages.edit_profile') }}">create a profile</a> first.</p>
+{% endif %}
+{% endblock %}

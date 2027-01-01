@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "parts.html" import status_tag %}
+{% block title %}History - TrialMatch AI{% endblock %}
+{% block content %}
+<h1>History</h1>
+<section><h2>Recent searches</h2>
+{% if searches %}<ul class="list">{% for s in searches %}
+  <li class="row"><a href="{{ url_for('pages.search', condition=s.condition, status=s.status) }}">{{ s.condition }}</a>
+  <span class="muted">{{ s.status | words if s.status else "Any status" }} · {{ s.total if s.total is not none else "?" }} trials · {{ s.created_at[:10] }}</span></li>{% endfor %}</ul>
+{% else %}<p>Your searches will appear here.</p>{% endif %}</section>
+<section><h2>Saved comparisons</h2>
+{% if matches %}<div class="scroll"><table><thead><tr><th>Trial</th><th>Status</th><th>Profile</th><th class="num">Met</th><th class="num">Not met</th><th class="num">Unknown</th><th class="num">Score</th></tr></thead><tbody>
+  {% for m in matches %}<tr><td><a href="{{ url_for('pages.compare', nct_id=m.nct_id, profile_id=m.profile_id) }}">{{ m.title or m.nct_id }}</a></td><td>{{ status_tag(m.status) }}</td><td>{{ m.label }}</td>
+  <td class="num">{{ m.met }}</td><td class="num">{{ m.unmet }}</td><td class="num">{{ m.unknown }}</td><td class="num">{{ m.score }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p>Search with a profile selected and the comparisons are saved here.</p>{% endif %}</section>
+{% endblock %}

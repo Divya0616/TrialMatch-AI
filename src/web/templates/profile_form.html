@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if profile_id else "New" }} profile - TrialMatch AI{% endblock %}
+{% macro text(name, label, hint="", required=False, placeholder="") %}
+<div class="field">
+  <label for="{{ name }}">{{ label }}{% if required %} <span class="muted">(required)</span>{% endif %}</label>
+  {% if hint %}<p class="hint" id="{{ name }}-hint">{{ hint }}</p>{% endif %}
+  <input id="{{ name }}" name="{{ name }}" value="{{ form.get(name, '') }}" placeholder="{{ placeholder }}"
+    {% if hint %}aria-describedby="{{ name }}-hint"{% endif %} {{ "required maxlength=80" if required }}>
+</div>
+{% endmacro %}
+{% macro choice(name, label, options) %}
+<div class="field">
+  <label for="{{ name }}">{{ label }}</label>
+  <select id="{{ name }}" name="{{ name }}">
+    <option value="">Not stated</option>
+    {% for value, shown in options %}<option value="{{ value }}" {{ "selected" if form.get(name) == value }}>{{ shown }}</option>{% endfor %}
+  </select>
+</div>
+{% endmacro %}
+{% block content %}
+<h1>{{ "Edit" if profile_id else "New" }} profile</h1>
+<p class="lead">Use made-up details only, never a real person's. A blank field counts as unknown, never as a match.</p>
+{% if errors %}
+<div class="note problem" role="alert"><p>Please fix the following:</p><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+<form method="post" class="profile">
+  <input type="hidden" name="form_token" value="{{ form_token() }}">
+  <fieldset>
+    <legend>Basics</legend>
+    <div class="grid">
+      {{ text("label", "Profile name", required=True, placeholder="Example patient 1") }}
+      {{ text("condition", "Main condition", required=True, placeholder="Asthma") }}
+      {{ text("age", "Age in years") }}
+      {{ choice("sex", "Sex", (("FEMALE", "Female"), ("MALE", "Male"))) }}
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Medical history</legend>
+    <p class="hint">Separate entries with commas.</p>
+    <div class="grid">
+      {{ text("history", "Other conditions, now or in the past", "For example: hypertension, migraine") }}
+      {{ text("absent_conditions", "Conditions ruled out", "Confirmed as never diagnosed") }}
+      {{ text("medications", "Takes now", "For example: metformin, inhaled corticosteroid") }}
+      {{ text("absent_medications", "Does not take", "Confirmed as not being taken now") }}
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Lifestyle and pregnancy</legend>
+    <div class="grid three">
+      {{ choice("smoking", "Smoking", (("NEVER", "Never smoked"), ("FORMER", "Former smoker"), ("CURRENT", "Current smoker"))) }}
+      {{ choice("pregnant", "Pregnant", (("NO", "No"), ("YES", "Yes"))) }}
+      {{ choice("breastfeeding", "Breastfeeding", (("NO", "No"), ("YES", "Yes"))) }}
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Measurements</legend>
+    <div class="grid three">
+      {% for key, (label, unit, low, high) in measurements.items() %}
+      {{ text(key, label, (unit ~ ", " if unit else "") ~ low ~ " to " ~ high) }}
+      {% endfor %}
+    </div>
+  </fieldset>
+  <p class="actions"><button>Save profile</button> <a class="button quiet" href="{{ url_for('pages.profiles') }}">Cancel</a></p>
+</form>
+{% endblock %}

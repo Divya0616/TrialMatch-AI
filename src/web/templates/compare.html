@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "parts.html" import status_tag, criteria_bar %}
+{% block title %}{{ trial.nct_id }} compared - TrialMatch AI{% endblock %}
+{% set s = evaluation.summary %}
+{% block content %}
+<p class="meta"><span class="id">{{ trial.nct_id }}</span> {{ status_tag(trial.status) }}</p>
+<h1>{{ trial.title or "Untitled trial" }}</h1>
+<p class="muted">Compared with <a href="{{ url_for('pages.edit_profile', profile_id=profile.id) }}">{{ profile.label }}</a> ·
+  {{ age }} · Sex: {{ trial.sex | words }} · <a href="{{ url_for('pages.trial_detail', nct_id=trial.nct_id) }}">Trial details</a></p>
+
+<section class="panel verdict">
+  <div>
+    <h2>{{ {"CONFLICT": "At least one rule conflicts with this profile", "NEEDS_REVIEW": "No conflict found, but some rules are unknown", "NO_CONFLICT": "No conflict found in the rules that were checked"}[s.overall] }}</h2>
+    <p>This is not an eligibility decision. Ask the trial team to confirm{{ ", starting with the unknown rules" if s.unknown }}.</p>
+  </div>
+  <div>{{ criteria_bar(s.met, s.unmet, s.unknown) }}<p class="muted">Review score {{ s.score }} of 100</p></div>
+</section>
+
+<div class="filters" role="group" aria-label="Show results" hidden>
+  <button class="quiet" data-filter="all" aria-pressed="true">All {{ s.total }}</button>
+  <button class="quiet" data-filter="NOT_MATCH" aria-pressed="false">Not met {{ s.unmet }}</button>
+  <button class="quiet" data-filter="UNKNOWN" aria-pressed="false">Unknown {{ s.unknown }}</button>
+  <button class="quiet" data-filter="MATCH" aria-pressed="false">Met {{ s.met }}</button>
+</div>
+{% for outcome, title, style in (("NOT_MATCH", "Not met", "unmet"), ("UNKNOWN", "Unknown", "unknown"), ("MATCH", "Met", "met")) %}
+{% set items = evaluation.results | selectattr("outcome", "equalto", outcome) | list %}
+{% if items %}
+<section data-outcome="{{ outcome }}">
+  <h2 class="{{ style }}-text">{{ title }}</h2>
+  <ul class="checks {{ style }}">
+    {% for r in items %}
+    <li>
+      <p class="kind">{{ r.category | words }}</p>
+      <div><p class="rule">{{ r.text }}</p><p>{{ r.explanation }}</p>
+      {% if r.related_fact %}<p class="muted">Closest profile entry: {{ r.related_fact }} (similarity {{ "%.2f" | format(r.similarity) }}, wording only)</p>{% endif %}</div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endfor %}
+{% endblock %}

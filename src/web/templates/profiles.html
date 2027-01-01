@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Profiles - TrialMatch AI{% endblock %}
+{% block content %}
+<div class="title-row">
+  <h1>Profiles</h1>
+  <a class="button" href="{{ url_for('pages.edit_profile') }}">New profile</a>
+</div>
+{% if profiles %}
+<ul class="list">
+  {% for p in profiles %}
+  <li class="row">
+    <div>
+      <h2>{{ p.label }}</h2>
+      <p class="muted">{{ "Age " ~ p.age if p.age is not none else "Age not stated" }} · {{ p.sex | words if p.sex else "Sex not stated" }} · {{ p.condition }}</p>
+    </div>
+    <div class="actions">
+      <a class="button" href="{{ url_for('pages.search', profile_id=p.id) }}">Find trials</a>
+      <a class="button quiet" href="{{ url_for('pages.edit_profile', profile_id=p.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('pages.delete_profile', profile_id=p.id) }}">
+        <input type="hidden" name="form_token" value="{{ form_token() }}">
+        <button class="quiet danger" data-confirm="Select again to delete">Delete</button>
+      </form>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="lead">No profiles yet. Create one, or start from an example below.</p>
+{% endif %}
+<section>
+  <h2>Start from an example</h2>
+  <ul class="list">
+    {% for key, p in examples.items() %}
+    <li><a href="{{ url_for('pages.edit_profile', example=key) }}">{{ p.label }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

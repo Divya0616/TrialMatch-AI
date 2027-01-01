@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "parts.html" import criteria_bar %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>See how a trial's rules compare with a patient profile</h1>
+    <p class="lead">TrialMatch AI searches ClinicalTrials.gov, splits each trial's eligibility text into
+    separate rules, and checks every rule against a fictional profile. You see the reason for each result.</p>
+    <p class="actions">
+      <a class="button" href="{{ url_for('pages.edit_profile', example='asthma') }}">Start with an example profile</a>
+      <a class="button quiet" href="{{ url_for('pages.search') }}">Search trials</a>
+    </p>
+  </div>
+  <figure class="panel">
+    <figcaption>How to read a result</figcaption>
+    {{ criteria_bar(6, 1, 4) }}
+    <dl class="legend">
+      <dt class="met-text">Met</dt><dd>The profile satisfies this rule, or an exclusion does not apply.</dd>
+      <dt class="unmet-text">Not met</dt><dd>The profile conflicts with this rule, or an exclusion applies.</dd>
+      <dt class="unknown-text">Unknown</dt><dd>The profile or the wording does not allow a firm answer.</dd>
+    </dl>
+  </figure>
+</section>
+<section>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><h3>Create a profile</h3><p>Enter fictional details such as age, condition and medication. Leave anything you don't know blank.</p></li>
+    <li><h3>Search trials</h3><p>Trials come from the public ClinicalTrials.gov registry and are ordered by how well the checked rules line up.</p></li>
+    <li><h3>Read the comparison</h3><p>Each inclusion and exclusion rule is shown with its result and the reason.</p></li>
+  </ol>
+</section>
+<section>
+  <h2>What it does not do</h2>
+  <p>It never says that someone is eligible. Much eligibility text needs clinical judgement, so many
+  rules are marked unknown on purpose. Only the trial team can decide who can take part.</p>
+</section>
+{% endblock %}

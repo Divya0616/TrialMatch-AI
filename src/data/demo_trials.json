@@ -1,0 +1,300 @@
+{
+ "_about": "FICTIONAL trials in the same layout as the ClinicalTrials.gov API. No real study is described.",
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "DEMO0001",
+     "briefTitle": "Once-Daily Inhaler for Adults With Persistent Asthma"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING"
+    },
+    "descriptionModule": {
+     "briefSummary": "A fictional study of a once-daily inhaler. It exists only to demonstrate this app."
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Adults aged 18 to 65 years\n* Diagnosis of asthma\n* Current use of an inhaled corticosteroid\n* FEV1 ≥ 60% of predicted at screening\n* Willing to keep a daily symptom diary\n\nExclusion Criteria:\n\n* COPD or cystic fibrosis\n* Current smoker\n* Pregnant or breastfeeding women\n* Use of systemic corticosteroids within 4 weeks before screening\n* Any other serious illness in the opinion of the investigator",
+     "sex": "ALL",
+     "healthyVolunteers": false,
+     "minimumAge": "18 Years",
+     "maximumAge": "65 Years"
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Asthma"
+     ],
+     "keywords": []
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Fictional sponsor (demo data)"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "DEMO0002",
+     "briefTitle": "Breathing Exercises for Adolescents With Asthma"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING"
+    },
+    "descriptionModule": {
+     "briefSummary": "A fictional behavioural study in teenagers."
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Age 12 to 17 years\n* Diagnosis of asthma\n* Parent or guardian able to give consent\n\nExclusion Criteria:\n\n* Cystic fibrosis\n* Heart disease",
+     "sex": "ALL",
+     "healthyVolunteers": false,
+     "minimumAge": "12 Years",
+     "maximumAge": "17 Years"
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Asthma"
+     ],
+     "keywords": []
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Fictional sponsor (demo data)"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "DEMO0003",
+     "briefTitle": "Biologic Treatment for Severe Asthma With Frequent Attacks"
+    },
+    "statusModule": {
+     "overallStatus": "ACTIVE_NOT_RECRUITING"
+    },
+    "descriptionModule": {
+     "briefSummary": "A fictional study for people whose asthma is not controlled."
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Age 18 years or older\n* Severe asthma with at least two attacks in the past 12 months\n* FEV1 < 80% predicted\n* Any of the following:\n  * Obesity\n  * Allergic rhinitis\n\nExclusion Criteria:\n\n* Current use of biologic therapy\n* Active tuberculosis\n* History of cancer. Patients cured for more than 5 years are eligible",
+     "sex": "ALL",
+     "healthyVolunteers": false,
+     "minimumAge": "18 Years"
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Severe Asthma"
+     ],
+     "keywords": []
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Fictional sponsor (demo data)"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "DEMO0004",
+     "briefTitle": "Asthma Control During Pregnancy: an Observational Study"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING"
+    },
+    "descriptionModule": {
+     "briefSummary": "A fictional observational study."
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Pregnant women\n* Diagnosis of asthma\n\nExclusion Criteria:\n\n* COPD\n* Current smoker",
+     "sex": "FEMALE",
+     "healthyVolunteers": false,
+     "minimumAge": "18 Years",
+     "maximumAge": "45 Years"
+    },
+    "designModule": {
+     "studyType": "OBSERVATIONAL"
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Asthma",
+      "Pregnancy"
+     ],
+     "keywords": []
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Fictional sponsor (demo data)"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "DEMO0005",
+     "briefTitle": "Weekly Injection Added to Metformin in Type 2 Diabetes"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING"
+    },
+    "descriptionModule": {
+     "briefSummary": "A fictional study of an added weekly injection."
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Diagnosis of type 2 diabetes\n* HbA1c between 7.0% and 10.5%\n* Stable dose of metformin for at least 3 months\n* BMI ≥ 25 kg/m²\n\nExclusion Criteria:\n\n* Type 1 diabetes\n* Use of insulin\n* History of pancreatitis\n* eGFR < 45 mL/min/1.73 m²\n* Pregnant, breastfeeding, or planning to become pregnant",
+     "sex": "ALL",
+     "healthyVolunteers": false,
+     "minimumAge": "18 Years",
+     "maximumAge": "75 Years"
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE2"
+     ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Type 2 Diabetes Mellitus"
+     ],
+     "keywords": []
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Fictional sponsor (demo data)"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "DEMO0006",
+     "briefTitle": "Insulin Dose Timing in Adults With Diabetes"
+    },
+    "statusModule": {
+     "overallStatus": "COMPLETED"
+    },
+    "descriptionModule": {
+     "briefSummary": "A fictional completed study."
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Adults with diabetes mellitus\n* Current use of insulin\n* HbA1c > 7.5%\n\nExclusion Criteria:\n\n* Kidney failure\n* Heart failure",
+     "sex": "ALL",
+     "healthyVolunteers": false,
+     "minimumAge": "18 Years"
+    },
+    "designModule": {
+     "studyType": "INTERVENTIONAL",
+     "phases": [
+      "PHASE4"
+     ]
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Diabetes Mellitus"
+     ],
+     "keywords": []
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Fictional sponsor (demo data)"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "DEMO0007",
+     "briefTitle": "Remote Coaching for Type 2 Diabetes and High Blood Pressure"
+    },
+    "statusModule": {
+     "overallStatus": "NOT_YET_RECRUITING"
+    },
+    "descriptionModule": {
+     "briefSummary": "A fictional digital health study."
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Type 2 diabetes\n* High blood pressure\n* Systolic blood pressure 130 to 160 mmHg\n* Owns a smartphone\n\nExclusion Criteria:\n\n* Stroke or myocardial infarction within the past 6 months\n* Dementia",
+     "sex": "ALL",
+     "healthyVolunteers": false,
+     "minimumAge": "40 Years",
+     "maximumAge": "80 Years"
+    },
+    "designModule": {
+     "studyType": "OBSERVATIONAL"
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Type 2 Diabetes",
+      "Hypertension"
+     ],
+     "keywords": []
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Fictional sponsor (demo data)"
+     }
+    }
+   }
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "DEMO0008",
+     "briefTitle": "Glucose Sensors for Children With Type 1 Diabetes"
+    },
+    "statusModule": {
+     "overallStatus": "RECRUITING"
+    },
+    "descriptionModule": {
+     "briefSummary": "A fictional device study in children."
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Type 1 diabetes for at least 6 months\n* Age 2 to 12 years\n\nExclusion Criteria:\n\n* Cystic fibrosis",
+     "sex": "ALL",
+     "healthyVolunteers": false,
+     "minimumAge": "2 Years",
+     "maximumAge": "12 Years"
+    },
+    "designModule": {
+     "studyType": "OBSERVATIONAL"
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Type 1 Diabetes"
+     ],
+     "keywords": []
+    },
+    "sponsorCollaboratorsModule": {
+     "leadSponsor": {
+      "name": "Fictional sponsor (demo data)"
+     }
+    }
+   }
+  }
+ ]
+}

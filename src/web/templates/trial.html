@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "parts.html" import status_tag %}
+{% block title %}{{ trial.nct_id }} - TrialMatch AI{% endblock %}
+{% block content %}
+<p class="meta"><span class="id">{{ trial.nct_id }}</span> {{ status_tag(trial.status) }}</p>
+<h1>{{ trial.title or "Untitled trial" }}</h1>
+<dl class="facts">
+  <div><dt>Age</dt><dd>{{ age.removeprefix("Age: ") | capitalize }}</dd></div>
+  <div><dt>Sex</dt><dd>{{ trial.sex | words }}</dd></div>
+  <div><dt>Study type</dt><dd>{{ trial.study_type | words }}</dd></div>
+  <div><dt>Conditions</dt><dd>{{ trial.conditions | join(", ") or "Not stated" }}</dd></div>
+  <div><dt>Sponsor</dt><dd>{{ trial.sponsor or "Not stated" }}</dd></div>
+</dl>
+{% if trial.nct_id.startswith("NCT") %}
+<p><a href="https://clinicaltrials.gov/study/{{ trial.nct_id }}" target="_blank" rel="noopener noreferrer">Open the official record on ClinicalTrials.gov</a></p>{% endif %}
+
+<form class="search panel" action="{{ url_for('pages.compare', nct_id=trial.nct_id) }}">
+  {% if profiles %}
+  <div class="field wide"><label for="profile_id">Compare this trial with</label>
+    <select id="profile_id" name="profile_id">{% for p in profiles %}<option value="{{ p.id }}">{{ p.label }}</option>{% endfor %}</select></div>
+  <button>Compare</button>
+  {% else %}<p>To compare this trial, <a href="{{ url_for('pages.edit_profile') }}">create a profile</a> first.</p>{% endif %}
+</form>
+
+<section><h2>Summary</h2><p class="long">{{ trial.brief_summary or "The registry record has no summary." }}</p></section>
+
+<section id="rules"><h2>Eligibility rules</h2>
+  {% if criteria %}
+  <form class="search" action="#rules">
+    <div class="field wide"><label for="q">Find rules about a topic</label>
+      <input id="q" name="q" type="search" maxlength="200" value="{{ question }}" placeholder="high blood pressure"></div>
+    <button class="quiet">Find</button>
+  </form>
+  {% if question %}
+  <div class="panel"><h3>{{ "Closest rules to" if found else "No similar rules for" }} “{{ question }}”</h3>
+    {% if found %}<ul>{% for f in found %}<li>{{ f.text }} <span class="muted">({{ f.section }}, similarity {{ "%.2f" | format(f.similarity) }})</span></li>{% endfor %}</ul>
+    <p class="muted">Similarity compares wording. It does not mean that a rule is met.</p>{% endif %}</div>
+  {% endif %}
+  <div class="columns">
+    {% for section, title in (("inclusion", "Inclusion"), ("exclusion", "Exclusion"), ("other", "Not labelled")) %}
+    {% set items = criteria | selectattr("section", "equalto", section) | list %}
+    {% if items %}<div><h3>{{ title }}</h3><ul class="rules">{% for c in items %}<li>{% if c.lead_in %}<span class="muted">{{ c.lead_in }}</span> {% endif %}{{ c.text }}</li>{% endfor %}</ul></div>{% endif %}
+    {% endfor %}
+  </div>
+  {% else %}<p>The registry record has no eligibility text.</p>{% endif %}
+</section>
+{% endblock %}

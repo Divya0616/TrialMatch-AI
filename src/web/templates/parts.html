@@ -1,0 +1,24 @@
+{# Small pieces of HTML used on several pages. #}
+
+{% macro disclaimer() %}
+<p>TrialMatch AI supports research and learning. It is not medical advice and does not decide
+who can join a trial. Always confirm eligibility with the trial team. Use fictional profiles only.</p>
+{% endmacro %}
+
+{% macro status_tag(status) %}
+<span class="tag {{ 'tag-open' if status in ('RECRUITING', 'NOT_YET_RECRUITING', 'ENROLLING_BY_INVITATION', 'AVAILABLE') }}">{{ status | words }}</span>
+{% endmacro %}
+
+{# One block per criterion, so the bar shows both the mix and how many there are. #}
+{% macro criteria_bar(met, unmet, unknown) %}
+<div class="bar" role="img" aria-label="{{ met }} met, {{ unmet }} not met, {{ unknown }} unknown">
+  {% for _ in range(met) %}<i class="met"></i>{% endfor %}
+  {%- for _ in range(unmet) %}<i class="unmet"></i>{% endfor %}
+  {%- for _ in range(unknown) %}<i class="unknown"></i>{% endfor %}
+</div>
+<p class="counts" aria-hidden="true">
+  <span class="met-text">{{ met }} met</span>
+  <span class="unmet-text">{{ unmet }} not met</span>
+  <span class="unknown-text">{{ unknown }} unknown</span>
+</p>
+{% endmacro %}

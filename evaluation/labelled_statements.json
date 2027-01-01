@@ -1,0 +1,425 @@
+{
+ "_about": "Statements written in the style of trial eligibility text, labelled by hand for the three example profiles. Written by the project's author alongside the rules, not by clinicians.",
+ "items": [
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Male or female between 18 and 75 years of age, inclusive",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Physician-diagnosed asthma",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Documented diagnosis of asthma for at least 12 months",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Participants must be 40 years of age or older",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Pre-bronchodilator FEV1 between 50% and 80% of predicted",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "FEV1 > 80% predicted",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "No history of chronic obstructive pulmonary disease",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Lifelong non-smoker",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Currently receiving inhaled corticosteroids",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Patients with COPD",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Ability to perform reproducible spirometry",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Signed informed consent",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Uncontrolled asthma despite high-dose inhaled corticosteroids",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Women of childbearing potential must use effective contraception",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "asthma",
+   "section": "inclusion",
+   "text": "Healthy adults with no chronic illness",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Chronic obstructive pulmonary disease, bronchiectasis, or cystic fibrosis",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Current or former smokers",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Pregnancy or lactation",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Women who are pregnant, nursing, or planning to become pregnant during the study",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Any history of malignancy",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Hay fever",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Seasonal allergic rhinitis requiring immunotherapy",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Oral corticosteroid use within 30 days of enrollment",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Current treatment with omalizumab or dupilumab",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "BMI > 40 kg/m2",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Age under 18 years",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Known hypersensitivity to albuterol",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Congestive heart failure",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Asthma",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "asthma",
+   "section": "exclusion",
+   "text": "Respiratory infection in the last 4 weeks",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "Type 2 diabetes mellitus diagnosed at least 6 months before screening",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "Diagnosis of T2DM",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "HbA1c ≥ 7.0% and ≤ 10.0%",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "HbA1c of 8.5% or higher",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "Glycated hemoglobin (HbA1c) between 7.5 and 9.5% at screening",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "Treated with metformin",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "On a stable dose of metformin for at least 8 weeks",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "Body mass index of 27 kg/m² or greater",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "Men and women aged 30-55",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "Estimated glomerular filtration rate ≥ 60 mL/min/1.73 m²",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "Type 1 diabetes",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "Hypertension and type 2 diabetes",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "Insulin-treated type 2 diabetes",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "Postmenopausal women",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "inclusion",
+   "text": "Taking a statin",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "Type 1 diabetes or history of diabetic ketoacidosis",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "Use of insulin",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "Any prior use of insulin",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "History of acute or chronic pancreatitis",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "Uncontrolled hypertension (systolic blood pressure > 160 mmHg)",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "Systolic blood pressure above 130 mmHg",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "eGFR below 45 mL/min/1.73 m2",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "Current smokers",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "Pregnant or breastfeeding",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "Cancer within the past 5 years",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "High blood pressure",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "Family history of medullary thyroid carcinoma",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "Treatment with an ACE inhibitor",
+   "expected": "NOT_MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "Diabetes other than type 2",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "Myocardial infarction or stroke in the previous 3 months",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "diabetes",
+   "section": "exclusion",
+   "text": "NYHA class III or IV heart failure",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "minimal",
+   "section": "inclusion",
+   "text": "Adults 18 years and older",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "minimal",
+   "section": "inclusion",
+   "text": "Asthma",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "minimal",
+   "section": "inclusion",
+   "text": "Non-smoker",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "minimal",
+   "section": "inclusion",
+   "text": "Female",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "minimal",
+   "section": "exclusion",
+   "text": "Pregnant women",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "minimal",
+   "section": "exclusion",
+   "text": "COPD",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "minimal",
+   "section": "exclusion",
+   "text": "BMI ≥ 35",
+   "expected": "UNKNOWN"
+  },
+  {
+   "profile": "minimal",
+   "section": "exclusion",
+   "text": "Older than 65 years",
+   "expected": "MATCH"
+  },
+  {
+   "profile": "minimal",
+   "section": "exclusion",
+   "text": "Current use of beta blockers",
+   "expected": "UNKNOWN"
+  }
+ ]
+}
